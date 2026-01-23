@@ -2,7 +2,7 @@ package inbound
 
 import (
 	"context"
-	sharederr "weasel/internal/shared/errors"
+	sharederr "orion/internal/shared/errors"
 )
 
 type ErrorService interface {

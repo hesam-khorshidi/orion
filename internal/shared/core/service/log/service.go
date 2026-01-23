@@ -4,7 +4,7 @@ import (
 	"log/slog"
 	"os"
 
-	"weasel/internal/shared/core/port/inbound"
+	"orion/internal/shared/core/port/inbound"
 )
 
 var _ inbound.LogService = (*Service)(nil)

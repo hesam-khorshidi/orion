@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	sharederr "weasel/internal/shared/errors"
+	sharederr "orion/internal/shared/errors"
 
 	"github.com/pkg/errors"
 )

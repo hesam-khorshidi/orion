@@ -1,8 +1,8 @@
 package infra
 
 import (
-	"weasel/internal/shared/core/port/inbound"
-	"weasel/internal/shared/core/service/idgen"
+	"orion/internal/shared/core/port/inbound"
+	"orion/internal/shared/core/service/idgen"
 )
 
 type IDGeneratorConfig struct {

@@ -3,8 +3,8 @@ package idgen
 import (
 	"log"
 
-	"weasel/internal/shared/core/domain/valueobject"
-	"weasel/internal/shared/core/port/inbound"
+	"orion/internal/shared/core/domain/valueobject"
+	"orion/internal/shared/core/port/inbound"
 
 	"github.com/bwmarrin/snowflake"
 )

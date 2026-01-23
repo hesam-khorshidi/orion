@@ -2,7 +2,7 @@ package http
 
 import (
 	"net/http"
-	sharederr "weasel/internal/shared/errors"
+	sharederr "orion/internal/shared/errors"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/pkg/errors"
@@ -10,9 +10,9 @@ import (
 
 type Response struct {
 	Success bool   `json:"success"`
-	Data    any    `json:"data,omitempty" swaggerignore:"true"`
-	Message string `json:"message,omitempty" swaggerignore:"true"`
-	Meta    any    `json:"meta,omitempty" swaggerignore:"true"`
+	Data    any    `json:"data,omitempty"`
+	Message string `json:"message,omitempty"`
+	Meta    any    `json:"meta,omitempty"`
 }
 
 type ListMeta struct {

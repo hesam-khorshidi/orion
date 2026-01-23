@@ -3,34 +3,41 @@ package runners
 import (
 	"context"
 	"log"
+	"orion/config"
+	"os"
 
-	"weasel/cmd/migrator"
+	"orion/cmd/migrator"
 
 	"github.com/pkg/errors"
 	"github.com/spf13/cobra"
+	"github.com/uptrace/bun/migrate"
 )
 
-var DownCmd = &cobra.Command{
-	Use:   "down",
-	Short: "Roll back migrations",
-	Long:  `Roll back migrations.`,
-	Run:   runDown,
+func NewDownCommand() *cobra.Command {
+	return &cobra.Command{
+		Use:   "down",
+		Short: "Roll back migrations",
+		Long:  "Roll back migrations.",
+		Run: func(cmd *cobra.Command, _ []string) {
+			cfg, err := config.LoadConfig(".env")
+			if err != nil {
+				log.Printf("failed to load config: %v", err)
+				os.Exit(1)
+			}
+
+			if err := migrator.RunWithMigrator(cmd.Context(), *cfg, down); err != nil {
+				log.Fatalf("migration down error: %v", err)
+			}
+			log.Println("migration down done ✅")
+		},
+	}
 }
 
-func runDown(c *cobra.Command, _ []string) {
-	if err := down(c.Context()); err != nil {
-		log.Fatalf("migration up error: %v", err)
+func down(ctx context.Context, m *migrate.Migrator) error {
+	if err := m.Lock(ctx); err != nil {
+		return errors.Wrap(err, "migration lock")
 	}
-	log.Println("migration down done ✅")
-}
-
-func down(ctx context.Context) error {
-	m := migrator.GetMigrator()
-	err := m.Lock(ctx)
-	if err != nil {
-		log.Fatal(err)
-	}
-	defer m.Unlock(ctx)
+	defer func() { _ = m.Unlock(ctx) }()
 
 	group, err := m.Rollback(ctx)
 	if err != nil {
@@ -41,6 +48,6 @@ func down(ctx context.Context) error {
 		return nil
 	}
 
-	log.Println("rolled back to ", group.ID)
+	log.Println("rolled back to", group.ID)
 	return nil
 }

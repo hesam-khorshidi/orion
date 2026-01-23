@@ -3,35 +3,24 @@ package main
 import (
 	"log/slog"
 
-	"weasel/cmd/app"
-	"weasel/cmd/migrator"
-	migrationrunners "weasel/cmd/migrator/runners"
+	"orion/cmd/app"
+	"orion/cmd/migrator"
+	migrationrunners "orion/cmd/migrator/runners"
 
 	"github.com/spf13/cobra"
 )
 
 func main() {
 	cmd := &cobra.Command{
-		Use:   "user-service",
-		Short: "User service CLI",
-		Long: `
-$$\   $$\                                      $$$$$$\                                $$\                     
-$$ |  $$ |                                    $$  __$$\                               \__|                    
-$$ |  $$ | $$$$$$$\  $$$$$$\   $$$$$$\        $$ /  \__| $$$$$$\   $$$$$$\ $$\    $$\ $$\  $$$$$$$\  $$$$$$\  
-$$ |  $$ |$$  _____|$$  __$$\ $$  __$$\       \$$$$$$\  $$  __$$\ $$  __$$\\$$\  $$  |$$ |$$  _____|$$  __$$\ 
-$$ |  $$ |\$$$$$$\  $$$$$$$$ |$$ |  \__|       \____$$\ $$$$$$$$ |$$ |  \__|\$$\$$  / $$ |$$ /      $$$$$$$$ |
-$$ |  $$ | \____$$\ $$   ____|$$ |            $$\   $$ |$$   ____|$$ |       \$$$  /  $$ |$$ |      $$   ____|
-\$$$$$$  |$$$$$$$  |\$$$$$$$\ $$ |            \$$$$$$  |\$$$$$$$\ $$ |        \$  /   $$ |\$$$$$$$\ \$$$$$$$\ 
-\______/ \_______/  \_______|\__|             \______/  \_______|\__|         \_/    \__| \_______| \_______|
-
-
-`,
+		Use:   "orion",
+		Short: "Orion",
+		Long:  ``,
 	}
-	cmd.AddCommand(app.HttpCommand)
+	cmd.AddCommand(app.NewStartCommand())
 
-	migrator.MigrateCommand.AddCommand(migrationrunners.InitCmd)
-	migrator.MigrateCommand.AddCommand(migrationrunners.UpCmd)
-	migrator.MigrateCommand.AddCommand(migrationrunners.DownCmd)
+	migrator.MigrateCommand.AddCommand(migrationrunners.NewInitCommand())
+	migrator.MigrateCommand.AddCommand(migrationrunners.NewUpCommand())
+	migrator.MigrateCommand.AddCommand(migrationrunners.NewDownCommand())
 	cmd.AddCommand(migrator.MigrateCommand)
 
 	if err := cmd.Execute(); err != nil {
