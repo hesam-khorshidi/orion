@@ -1,7 +1,13 @@
 package log
 
-import "context"
+import (
+	"context"
+	"orion/internal/shared/core/port/inbound"
+)
 
-func (s *Service) Info(ctx context.Context, msg string, args ...any) {
-	s.logger.InfoContext(ctx, msg, args...)
+func (s *Service) Info(ctx context.Context, msg string, fields ...inbound.Field) {
+	ev := s.logger.Info()
+	applyContextFields(ctx, ev)
+	applyFields(ev, fields)
+	ev.Msg(msg)
 }
